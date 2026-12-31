@@ -33,27 +33,40 @@ jobs:
           restore-keys: |
             uv-${{ hashFiles('uv.lock') }}
             uv
+      - name: Check if HEAD is tagged
+        id: tag_check
+        run: |
+          if TAG=$(git describe --exact-match --tags HEAD 2>/dev/null); then
+            echo "is_tagged=true" >> "$FORGEJO_OUTPUT"
+            echo "tag=$TAG" >> "$FORGEJO_OUTPUT"
+          else
+            echo "is_tagged=false" >> "$FORGEJO_OUTPUT"
+            echo "tag=" >> "$FORGEJO_OUTPUT"
+          fi
+      - name: Use the tag
+        if: steps.tag_check.outputs.is_tagged == 'true'
+        run: git checkout ${{ steps.tag_check.outputs.tag }}"
       - name: Build the project
         run: uv build
       - name: Publish release to pypi
         run: uv publish
-        if: "${{ startsWith(github.ref, 'refs/tags') }}"
+        if: "${{ steps.tag_check.outputs.is_tagged == 'true' }}"
         env:
           UV_PUBLISH_TOKEN: "${{ secrets.UV_PUBLISH_TOKEN }}"
       - name: Publish dev version to pypi
         run: uv publish
-        if: "${{ github.ref == 'refs/heads/main' }}"
+        if: "${{ github.ref == 'refs/heads/main' && steps.tag_check.outputs.is_tagged == 'false' }}"
         env:
           UV_PUBLISH_TOKEN: "${{ secrets.UV_PUBLISH_TOKEN }}"
       - name: release notes
-        if: "${{ startsWith(github.ref, 'refs/tags') }}"
+        if: "${{ steps.tag_check.outputs.is_tagged == 'true' }}"
         run: |
           git-cliff --current -o notes.md
         env:
           GITEA_REPO: "${{ forgejo.repository }}"
       - name: Upload release assets to Forgejo
         uses: https://code.forgejo.org/actions/forgejo-release@98265452477dafb3f0f27ba9c462c90b18cb44fd # v2.13.4
-        if: "${{ startsWith(github.ref, 'refs/tags') }}"
+        if: "${{ steps.tag_check.outputs.is_tagged == 'true' }}"
         with:
           direction: upload
           release-dir: dist
