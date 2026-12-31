@@ -9,6 +9,8 @@ on:
   # non-main branches are handled by pull_request
   pull_request:
 
+enable-email-notifications: true # releasing can't be repeated easily, so send emails
+
 jobs:
   build_publish:
     name: "Build (and Publish)"
@@ -17,8 +19,6 @@ jobs:
       UV_CACHE_DIR: /tmp/.uv-cache
     container:
       image: codeberg.org/margau/buildenv-uv:0.14.0@sha256:7035a329e309f9e62c8f8956d98faa1066ab62a9005ca1ea4688908112459c88
-
-    enable-email-notifications: true # releasing can't be repeated easily, so send emails
 
     steps:
       - uses: https://code.forgejo.org/actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
