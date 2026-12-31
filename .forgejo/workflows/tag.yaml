@@ -21,3 +21,4 @@ jobs:
   build-tag:
     needs: [tag]
     uses: ./.forgejo/workflows/publish.yaml
+    secrets: inherit
