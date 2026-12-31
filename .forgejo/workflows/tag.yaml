@@ -1,5 +1,4 @@
-name: tag
-description: "Tag a new release based on conventional commits"
+name: "Tag a new release based on conventional commits"
 
 on:
   workflow_dispatch:
@@ -7,7 +6,7 @@ on:
 enable-email-notifications: true # releasing can't be repeated easily, so send emails
 
 jobs:
-  tag_release:
+  tag:
     runs-on: docker
     container:
       image: codeberg.org/margau/buildenv-uv:0.14.0@sha256:7035a329e309f9e62c8f8956d98faa1066ab62a9005ca1ea4688908112459c88
@@ -18,3 +17,7 @@ jobs:
           fetch-depth: 0
       - name: Bump tags with python script
         run: uv run .forgejo/workflows/tag.py
+
+  build-tag:
+    needs: [tag]
+    uses: ./.forgejo/workflows/publish.yaml
