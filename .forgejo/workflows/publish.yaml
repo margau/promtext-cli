@@ -45,7 +45,7 @@ jobs:
           fi
       - name: Use the tag
         if: steps.tag_check.outputs.is_tagged == 'true'
-        run: git checkout ${{ steps.tag_check.outputs.tag }}"
+        run: git checkout ${{ steps.tag_check.outputs.tag }}
       - name: Build the project
         run: uv build
       - name: Publish release to pypi
