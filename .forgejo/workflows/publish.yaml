@@ -71,6 +71,7 @@ jobs:
           direction: upload
           release-dir: dist
           release-notes-file: notes.md
+          tag: ${{ steps.tag_check.outputs.tag }}
       - name: Minimize uv cache
         run: uv cache prune
       - name: cache save
