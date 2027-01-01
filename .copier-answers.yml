@@ -1,6 +1,7 @@
 # Changes here will be overwritten by Copier.
-_commit: 0.13.9
+_commit: 0.14.0
 _src_path: https://codeberg.org/margau/copier-python-uv.git
+autorelease_schedule: 42 12 * * 0
 code_dir: promtext_cli
 container: false
 forgejo_publish: true

@@ -40,9 +40,7 @@ body = """
     {% endif %}
 {% endif %}
 
-{%- macro remote_url() -%}
-https://codeberg.org/margau/promtext-cli
-
+{%- macro remote_url() -%}https://codeberg.org/margau/promtext-cli
 {%- endmacro -%}
 """
 # Remove leading and trailing whitespaces from the changelog's body.
